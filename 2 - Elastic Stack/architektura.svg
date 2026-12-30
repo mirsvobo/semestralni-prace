@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960" width="1400" height="960" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrowDark" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0,0 10,4 0,8" fill="#334155"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0,0 10,4 0,8" fill="#0d9488"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0,0 10,4 0,8" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0,0 10,4 0,8" fill="#b45309"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0,0 10,4 0,8" fill="#7c3aed"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Outer background -->
+  <rect width="1400" height="960" fill="#f8fafc"/>
+
+  <!-- Header bar -->
+  <rect x="0" y="0" width="1400" height="76" fill="#0f172a"/>
+  <rect x="0" y="72" width="1400" height="4" fill="#00bfb3"/>
+  <text x="40" y="34" font-size="22" font-weight="700" fill="#ffffff">Elastic Stack 9.5.9 – Dopravní nehody v České republice (2024–2025)</text>
+  <text x="40" y="57" font-size="13" fill="#cbd5e1">Docker Compose (Compose Spec)  |  3 běhové služby + 2 jednorázové init služby  |  2 pojmenované volumes  |  6 Logstash pipeline  |  RAM: ~3,53 GiB</text>
+
+  <!-- Host layer clients -->
+  <g filter="url(#shadow)">
+    <rect x="440" y="92" width="380" height="62" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    <text x="630" y="118" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">Klient / curl / API skripty</text>
+    <text x="630" y="138" text-anchor="middle" font-size="11.5" fill="#475569">Hostitel (Windows 11)  •  HTTP Basic Auth (elastic / logstash_writer)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="920" y="92" width="390" height="62" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="1115" y="118" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">Webový prohlížeč (Kibana UI + Dev Tools)</text>
+    <text x="1115" y="138" text-anchor="middle" font-size="11.5" fill="#475569">http://localhost:5601  •  Dashboard + 8 vizualizací + ES|QL</text>
+  </g>
+
+  <!-- Read-only host files banner (left) -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="92" width="330" height="62" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+    <text x="195" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">Hostitelské bind mounty (:ro)</text>
+    <text x="195" y="138" text-anchor="middle" font-size="11.5" fill="#78350f">./data/*.csv  •  ./elk/*  •  ./results/dashboard.ndjson</text>
+  </g>
+
+  <!-- Docker bridge network container -->
+  <rect x="28" y="196" width="1344" height="686" rx="14" fill="#eef2f6" stroke="#64748b" stroke-width="2" stroke-dasharray="9 6"/>
+  <rect x="275" y="183" width="286" height="24" rx="6" fill="#475569"/>
+  <text x="418" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Docker vnitřní síť: elk-net (bridge)</text>
+
+  <!-- Host -> es01 / kibana arrows -->
+  <path d="M 630 154 L 630 225" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrowDark)"/>
+  <rect x="640" y="162" width="166" height="21" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="723" y="177" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">ES_PORT = 9200</text>
+
+  <path d="M 1115 154 L 1115 225" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <rect x="1125" y="162" width="188" height="21" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="1219" y="177" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">KIBANA_PORT = 5601</text>
+
+  <!-- COLUMN 1: CSV sources -> Logstash -->
+  <g filter="url(#shadow)">
+    <rect x="52" y="228" width="332" height="444" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <rect x="52" y="228" width="332" height="34" rx="10" fill="#0d9488"/>
+    <rect x="52" y="252" width="332" height="10" fill="#0d9488"/>
+    <text x="218" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Logstash 9.5.9 (ETL • 6 pipeline)</text>
+    <text x="218" y="281" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">LS_JAVA_OPTS: -Xms512m -Xmx512m  •  limit 1,25 GiB</text>
+    <text x="218" y="298" text-anchor="middle" font-size="11" fill="#64748b">interní API :9600  •  uživatel: logstash_writer</text>
+
+    <!-- Read-only CSV input box -->
+    <rect x="68" y="314" width="300" height="102" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="218" y="333" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Vstupní data ./data:/usr/share/logstash/input_data:ro</text>
+    <text x="80" y="352" font-size="11" fill="#1e293b">• accidents_2024.csv + _2025.csv (34 737 ř. • PČR)</text>
+    <text x="80" y="369" font-size="11" fill="#1e293b">• weather_daily_2024.csv + _2025.csv (10 234 ř. • ČHMÚ)</text>
+    <text x="80" y="386" font-size="11" fill="#1e293b">• districts_stats_2024.csv + _2025.csv (154 ř. • ČSÚ)</text>
+    <text x="218" y="406" text-anchor="middle" font-size="10.5" fill="#78350f">UTF-8 LF  •  mode: read  •  100 % propojitelnost klíčů</text>
+
+    <!-- Arrow down inside Logstash -->
+    <line x1="218" y1="416" x2="218" y2="434" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+    <!-- pipelines.yml box -->
+    <rect x="68" y="438" width="300" height="142" rx="7" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3"/>
+    <text x="218" y="457" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">pipelines.yml (workers: 1 na pipeline)</text>
+    <rect x="80" y="466" width="132" height="22" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+    <text x="146" y="481" text-anchor="middle" font-size="10.5" fill="#0f172a">accidents_2024.conf</text>
+    <rect x="224" y="466" width="132" height="22" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+    <text x="290" y="481" text-anchor="middle" font-size="10.5" fill="#0f172a">accidents_2025.conf</text>
+    <rect x="80" y="494" width="132" height="22" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+    <text x="146" y="509" text-anchor="middle" font-size="10.5" fill="#0f172a">weather_daily_2024.conf</text>
+    <rect x="224" y="494" width="132" height="22" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+    <text x="290" y="509" text-anchor="middle" font-size="10.5" fill="#0f172a">weather_daily_2025.conf</text>
+    <rect x="80" y="522" width="132" height="22" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+    <text x="146" y="537" text-anchor="middle" font-size="10.5" fill="#0f172a">districts_stats_2024.conf</text>
+    <rect x="224" y="522" width="132" height="22" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+    <text x="290" y="537" text-anchor="middle" font-size="10.5" fill="#0f172a">districts_stats_2025.conf</text>
+    <text x="218" y="560" text-anchor="middle" font-size="10.3" fill="#334155">csv + date (UTC) + geo_point + mutate.convert</text>
+    <text x="218" y="573" text-anchor="middle" font-size="10.3" fill="#334155">remove prázdné accident_hour • template_api: composable</text>
+
+    <!-- Persistent volume logstash_data -->
+    <rect x="68" y="592" width="300" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+    <text x="218" y="612" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Volume: logstash_data</text>
+    <text x="218" y="629" text-anchor="middle" font-size="10.5" fill="#475569">/usr/share/logstash/data (sincedb_* + completed_*.log)</text>
+    <text x="218" y="644" text-anchor="middle" font-size="10.5" fill="#0f766e">Deterministické document_id brání duplicitám</text>
+  </g>
+
+  <!-- Arrow bind mounts -> Logstash CSV box -->
+  <path d="M 195 154 L 195 224" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowAmber)"/>
+  <rect x="205" y="162" width="128" height="21" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="269" y="177" text-anchor="middle" font-size="10.8" font-weight="600" fill="#92400e">./data :ro (6 CSV)</text>
+
+  <!-- COLUMN 2: Elasticsearch 9.5.9 -->
+  <g filter="url(#shadow)">
+    <rect x="434" y="228" width="444" height="444" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2.2"/>
+    <rect x="434" y="228" width="444" height="34" rx="10" fill="#0284c7"/>
+    <rect x="434" y="252" width="444" height="10" fill="#0284c7"/>
+    <text x="656" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">es01 – Elasticsearch 9.5.9 (single-node)</text>
+    <text x="656" y="281" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">ES_JAVA_OPTS: -Xms1g -Xmx1g  •  limit 2 GiB  •  :9200</text>
+    <text x="656" y="298" text-anchor="middle" font-size="11" fill="#64748b">xpack.security.enabled: true  •  cluster: cz-traffic-accidents</text>
+
+    <!-- Composable templates banner -->
+    <rect x="452" y="312" width="408" height="46" rx="7" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="656" y="331" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">3 composable index šablony (_index_template, priority 500)</text>
+    <text x="656" y="348" text-anchor="middle" font-size="10.5" fill="#0c4a6e">analyzer: czech + .keyword  •  geo_point  •  0 legacy _template (HTTP 404)</text>
+
+    <!-- Index 1: cz_accidents -->
+    <rect x="452" y="372" width="408" height="72" rx="7" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
+    <rect x="758" y="381" width="90" height="20" rx="10" fill="#eab308"/>
+    <text x="803" y="395" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">YELLOW</text>
+    <text x="466" y="394" font-size="12.5" font-weight="700" fill="#0f172a">cz_accidents</text>
+    <text x="466" y="413" font-size="11" fill="#334155">34 737 dokumentů  •  16,9 MB  •  klíč: accident_id</text>
+    <text x="466" y="431" font-size="10.8" fill="#854d0e">1P (STARTED) + 1R (UNASSIGNED na 1 uzlu)  •  location: geo_point</text>
+
+    <!-- Index 2: cz_weather_daily -->
+    <rect x="452" y="454" width="408" height="68" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+    <rect x="758" y="463" width="90" height="20" rx="10" fill="#16a34a"/>
+    <text x="803" y="477" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">GREEN</text>
+    <text x="466" y="476" font-size="12.5" font-weight="700" fill="#0f172a">cz_weather_daily</text>
+    <text x="466" y="494" font-size="11" fill="#334155">10 234 dokumentů  •  3,7 MB  •  klíč: region_date</text>
+    <text x="466" y="511" font-size="10.8" fill="#166534">index.mode: "lookup"  •  1P + 0R  •  ES|QL LOOKUP JOIN</text>
+
+    <!-- Index 3: cz_districts_stats -->
+    <rect x="452" y="532" width="408" height="68" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+    <rect x="758" y="541" width="90" height="20" rx="10" fill="#16a34a"/>
+    <text x="803" y="555" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">GREEN</text>
+    <text x="466" y="554" font-size="12.5" font-weight="700" fill="#0f172a">cz_districts_stats</text>
+    <text x="466" y="572" font-size="11" fill="#334155">154 dokumentů  •  128,6 KB  •  klíč: district_year</text>
+    <text x="466" y="589" font-size="10.8" fill="#166534">index.mode: "lookup"  •  1P + 0R  •  ES|QL LOOKUP JOIN</text>
+
+    <!-- Persistent volume es01_data -->
+    <rect x="452" y="612" width="408" height="42" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+    <text x="656" y="630" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Volume: es01_data  (/usr/share/elasticsearch/data)</text>
+    <text x="656" y="646" text-anchor="middle" font-size="10.5" fill="#475569">Indexy, Lucene segmenty, metadata a RBAC přežijí docker compose down</text>
+  </g>
+
+  <!-- Arrows Logstash -> Elasticsearch (3 index streams) -->
+  <line x1="384" y1="408" x2="448" y2="408" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <line x1="384" y1="488" x2="448" y2="488" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <line x1="384" y1="566" x2="448" y2="566" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <rect x="387" y="346" width="44" height="42" rx="5" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+  <text x="409" y="364" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">BULK</text>
+  <text x="409" y="378" text-anchor="middle" font-size="9" fill="#334155">RBAC</text>
+
+  <!-- COLUMN 3: Kibana 9.5.9 -->
+  <g filter="url(#shadow)">
+    <rect x="928" y="228" width="416" height="444" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+    <rect x="928" y="228" width="416" height="34" rx="10" fill="#2563eb"/>
+    <rect x="928" y="252" width="416" height="10" fill="#2563eb"/>
+    <text x="1136" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">kibana – Kibana 9.5.9</text>
+    <text x="1136" y="281" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">limit 1,5 GiB  •  port 5601  •  účet: kibana_system</text>
+    <text x="1136" y="298" text-anchor="middle" font-size="11" fill="#64748b">3 šifrovací klíče z .env  •  healthcheck: /api/status</text>
+
+    <!-- Data Views -->
+    <rect x="946" y="314" width="380" height="90" rx="7" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.3"/>
+    <text x="1136" y="333" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">3 Data Views (saved objects)</text>
+    <text x="960" y="353" font-size="11" fill="#1e293b">• dv-cz-accidents  (čas: accident_datetime)</text>
+    <text x="960" y="370" font-size="11" fill="#1e293b">• dv-cz-weather-daily  (čas: weather_date)</text>
+    <text x="960" y="387" font-size="11" fill="#1e293b">• dv-cz-districts-stats  (čas: @timestamp)</text>
+
+    <!-- Dashboard -->
+    <rect x="946" y="418" width="380" height="172" rx="7" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+    <text x="1136" y="438" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6d28d9">Dashboard: cz-traffic-dashboard</text>
+    <text x="1136" y="455" text-anchor="middle" font-size="10.5" fill="#5b21b6">timeRestore: true  (2024-01-01 – 2025-12-31)</text>
+    <text x="960" y="476" font-size="10.8" fill="#1e293b">1. Heatmapa (Lens) – příčina × denní doba</text>
+    <text x="960" y="493" font-size="10.8" fill="#1e293b">2. Čárový graf (Lens) – měsíční vývoj (24 m.)</text>
+    <text x="960" y="510" font-size="10.8" fill="#1e293b">3. Sloupcový ES|QL (Lens) – LOOKUP JOIN počasí</text>
+    <text x="960" y="527" font-size="10.8" fill="#1e293b">4. Plošný graf (Lens) – režimy počasí ČHMÚ</text>
+    <text x="960" y="544" font-size="10.8" fill="#1e293b">5. Treemap (Lens) – kraje × příčiny (14 × 6)</text>
+    <text x="960" y="561" font-size="10.8" fill="#1e293b">6. Datová tabulka (Lens) – Top 20 okresů ČSÚ</text>
+    <text x="960" y="578" font-size="10.8" fill="#1e293b">7. Metrika (Lens) + 8. Mapa (Kibana Maps)</text>
+
+    <!-- Dev Tools -->
+    <rect x="946" y="604" width="380" height="50" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+    <text x="1136" y="625" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Dev Tools &amp; ES|QL</text>
+    <text x="1136" y="642" text-anchor="middle" font-size="10.5" fill="#475569">7 dotazů v elk/queries/queries.txt (vč. 2× LOOKUP JOIN)</text>
+  </g>
+
+  <!-- Kibana <-> es01 arrow -->
+  <line x1="928" y1="360" x2="882" y2="360" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <line x1="878" y1="382" x2="924" y2="382" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowDark)"/>
+  <rect x="881" y="395" width="44" height="30" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="903" y="408" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">REST</text>
+  <text x="903" y="420" text-anchor="middle" font-size="8.8" fill="#334155">ES|QL</text>
+
+  <!-- BOTTOM: Init Orchestration Flow -->
+  <rect x="52" y="698" width="1292" height="162" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="52" y="698" width="1292" height="30" rx="10" fill="#5b21b6"/>
+  <rect x="52" y="718" width="1292" height="10" fill="#5b21b6"/>
+  <text x="72" y="718" font-size="13" font-weight="700" fill="#ffffff">Pořadí startu a jednorázové init služby (depends_on bez pevného sleep • 100 % idempotentní)</text>
+
+  <!-- Step 1: es01 healthy -->
+  <rect x="76" y="748" width="212" height="90" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="182" y="772" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c4a6e">1. es01</text>
+  <text x="182" y="791" text-anchor="middle" font-size="11" fill="#0369a1">service_healthy</text>
+  <text x="182" y="810" text-anchor="middle" font-size="10.2" fill="#334155">curl /_cluster/health</text>
+  <text x="182" y="825" text-anchor="middle" font-size="10.2" fill="#334155">status: green | yellow</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="288" y1="793" x2="328" y2="793" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+  <!-- Step 2: setup -->
+  <rect x="332" y="748" width="290" height="90" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="477" y="771" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">2. setup (restart: "no")</text>
+  <text x="477" y="789" text-anchor="middle" font-size="10.8" fill="#5b21b6">service_completed_successfully (exit 0)</text>
+  <text x="477" y="808" text-anchor="middle" font-size="10.2" fill="#334155">heslo kibana_system • role logstash_accidents_writer</text>
+  <text x="477" y="824" text-anchor="middle" font-size="10.2" fill="#334155">uživatel logstash_writer • 3 composable šablony</text>
+
+  <!-- Arrows 2 -> 3a & 3b -->
+  <path d="M 622 778 L 664 778" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <path d="M 622 812 L 664 812" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Step 3: logstash + kibana parallel -->
+  <rect x="668" y="746" width="286" height="42" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="811" y="764" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">3a. logstash (healthy • 6 CSV → ES)</text>
+  <text x="811" y="779" text-anchor="middle" font-size="10" fill="#334155">čte :ro z ./data • zapisuje jako logstash_writer</text>
+
+  <rect x="668" y="798" width="286" height="42" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="811" y="816" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">3b. kibana (service_healthy)</text>
+  <text x="811" y="831" text-anchor="middle" font-size="10" fill="#334155">curl /api/status → "level":"available"</text>
+
+  <!-- Arrow 3b -> 4 -->
+  <line x1="954" y1="819" x2="994" y2="819" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+  <!-- Step 4: kibana-init -->
+  <rect x="998" y="748" width="322" height="90" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="1159" y="771" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">4. kibana-init (restart: "no")</text>
+  <text x="1159" y="789" text-anchor="middle" font-size="10.8" fill="#5b21b6">kibana-init.sh → exit 0 (idempotentní)</text>
+  <text x="1159" y="808" text-anchor="middle" font-size="10.2" fill="#334155">POST /api/saved_objects/_import?overwrite=true</text>
+  <text x="1159" y="824" text-anchor="middle" font-size="10.2" fill="#334155">./results/dashboard.ndjson (:ro) → 12 objektů</text>
+
+  <!-- Footer / legend -->
+  <rect x="28" y="896" width="1344" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="46" y1="918" x2="76" y2="918" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="84" y="922" font-size="11.2" fill="#334155">Ingesce (Logstash → ES)</text>
+  <line x1="238" y1="918" x2="268" y2="918" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="276" y="922" font-size="11.2" fill="#334155">Dotazy, ES|QL a Kibana</text>
+  <line x1="428" y1="918" x2="458" y2="918" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="466" y="922" font-size="11.2" fill="#334155">Závislosti a init služby</text>
+  <line x1="616" y1="918" x2="646" y2="918" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <text x="654" y="922" font-size="11.2" fill="#334155">Read-only bind mount (:ro)</text>
+  <rect x="826" y="910" width="15" height="15" rx="3" fill="#eab308"/>
+  <text x="847" y="922" font-size="11.2" fill="#334155">yellow (1P+1R)</text>
+  <rect x="954" y="910" width="15" height="15" rx="3" fill="#16a34a"/>
+  <text x="975" y="922" font-size="11.2" fill="#334155">green (1P+0R lookup)</text>
+  <text x="1352" y="922" text-anchor="end" font-size="11" font-weight="600" fill="#475569">Bez hesel natvrdo (.env)</text>
+</svg>
