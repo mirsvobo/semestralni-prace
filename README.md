@@ -3,8 +3,8 @@
 - **Jméno a příjmení:** Bc. Miroslav Svoboda
 - **Kód studenta:** I2600694
 - **Studijní program:** Aplikovaná informatika
-- **Předmět (název a zkratka):** *(doplnit název a zkratku předmětu)*
-- **Akademický rok:** 2025/2026
+- **Předmět (název a zkratka):** NOSQL
+- **Akademický rok:** 2026/2027
 - **Zvolená NoSQL databáze (Redis / MongoDB / Apache Cassandra):** MongoDB (`8.0.40` LTS – sharded cluster)
 - **Téma 1. části:** Monitoring kvality ovzduší ve střední Evropě (Open-Meteo Air Quality & Historical Weather Archive API, 45 stanic v CZ/SK/PL/DE/AT, 14 dní)
 - **Téma 2. části:** Dopravní nehody v České republice (2024–2025) v kontextu denního počasí ČHMÚ a oficiálních okresních statistik ČSÚ / ČÚZK RÚIAN
