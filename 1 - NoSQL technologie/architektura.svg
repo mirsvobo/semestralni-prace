@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960" width="1400" height="960" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrowDark" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0,0 10,4 0,8" fill="#334155"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0,0 10,4 0,8" fill="#0d9488"/>
+    </marker>
+    <marker id="arrowGreenRev" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto">
+      <polygon points="10,0 0,4 10,8" fill="#0d9488"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0,0 10,4 0,8" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0,0 10,4 0,8" fill="#b45309"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Outer background -->
+  <rect width="1400" height="960" fill="#f8fafc"/>
+
+  <!-- Header bar -->
+  <rect x="0" y="0" width="1400" height="76" fill="#0f172a"/>
+  <rect x="0" y="72" width="1400" height="4" fill="#16a34a"/>
+  <text x="40" y="34" font-size="22" font-weight="700" fill="#ffffff">MongoDB 8.0.40 Sharded Cluster – Monitoring kvality ovzduší ve střední Evropě</text>
+  <text x="40" y="57" font-size="13" fill="#cbd5e1">Docker Compose (Compose Spec)  |  14 běhových kontejnerů + 6 jednorázových init služeb  |  13 pojmenovaných volumes  |  Ustálená RAM: 2,94 GiB</text>
+
+  <!-- Host layer clients -->
+  <g filter="url(#shadow)">
+    <rect x="200" y="92" width="380" height="68" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+    <text x="390" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Klient / mongosh / Aplikace</text>
+    <text x="390" y="141" text-anchor="middle" font-size="12" fill="#475569">Hostitel (Windows 11)  •  SCRAM-SHA-256 autentizace</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="820" y="92" width="380" height="68" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="1010" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Webový prohlížeč</text>
+    <text x="1010" y="141" text-anchor="middle" font-size="12" fill="#475569">http://localhost:8085  •  MongoDB Compass Web</text>
+  </g>
+
+  <!-- Docker bridge network container -->
+  <rect x="28" y="198" width="1344" height="684" rx="14" fill="#eef2f6" stroke="#64748b" stroke-width="2" stroke-dasharray="9 6"/>
+  <rect x="46" y="185" width="300" height="24" rx="6" fill="#475569"/>
+  <text x="196" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Docker vnitřní síť: mongo-net (bridge)</text>
+
+  <!-- Host -> mongos / compass-web arrows -->
+  <line x1="390" y1="160" x2="390" y2="225" stroke="#334155" stroke-width="2.2" marker-end="url(#arrowDark)"/>
+  <rect x="400" y="167" width="194" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="497" y="182" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">MONGOS_PORT = 27017</text>
+
+  <line x1="1010" y1="160" x2="1010" y2="225" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <rect x="1020" y="167" width="204" height="22" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="1122" y="182" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">COMPASS_PORT = 8085 → 8080</text>
+
+  <!-- Row 1: mongos & compass-web -->
+  <g filter="url(#shadow)">
+    <rect x="200" y="228" width="380" height="84" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2.2"/>
+    <rect x="200" y="228" width="380" height="28" rx="10" fill="#16a34a"/>
+    <rect x="200" y="246" width="380" height="10" fill="#16a34a"/>
+    <text x="390" y="247" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">mongos (Směrovač dotazů)</text>
+    <text x="390" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">mongo:8.0.40  •  port 27017  •  limit 384 MiB</text>
+    <text x="390" y="294" text-anchor="middle" font-size="11.5" fill="#475569">keyfile :ro  •  ./scripts:/scripts:ro  •  healthcheck: ping</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="820" y="228" width="380" height="84" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+    <rect x="820" y="228" width="380" height="28" rx="10" fill="#2563eb"/>
+    <rect x="820" y="246" width="380" height="10" fill="#2563eb"/>
+    <text x="1010" y="247" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">compass-web (Webové GUI + Shell)</text>
+    <text x="1010" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">haohanyang/compass-web:0.5.2  •  port 8080  •  limit 512 MiB</text>
+    <text x="1010" y="294" text-anchor="middle" font-size="11.5" fill="#475569">CW_ENABLE_SHELL=true  •  healthcheck: /healthz</text>
+  </g>
+
+  <!-- compass-web -> mongos -->
+  <line x1="820" y1="270" x2="584" y2="270" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <rect x="606" y="244" width="192" height="20" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="702" y="258" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">CW_MONGO_URI (mongos:27017)</text>
+
+  <!-- mongos <-> cfgRS -->
+  <line x1="390" y1="315" x2="390" y2="351" stroke="#0d9488" stroke-width="2.2" marker-start="url(#arrowGreenRev)" marker-end="url(#arrowGreen)"/>
+  <rect x="400" y="323" width="214" height="20" rx="4" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+  <text x="507" y="337" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">metadata, chunk mapa a uživatelé</text>
+
+  <!-- Row 2 left: cfgRS -->
+  <g filter="url(#shadow)">
+    <rect x="66" y="354" width="648" height="162" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+    <rect x="66" y="354" width="648" height="30" rx="10" fill="#0d9488"/>
+    <rect x="66" y="372" width="648" height="12" fill="#0d9488"/>
+    <text x="86" y="374" font-size="13.5" font-weight="700" fill="#ffffff">Config Server Replica Set – cfgRS</text>
+    <text x="694" y="374" text-anchor="end" font-size="11.5" fill="#ccfbf1">--configsvr  •  RF = 3  •  512 MiB / uzel  •  WT cache 0,25 GB</text>
+
+    <!-- cfg-1 -->
+    <rect x="86" y="400" width="188" height="98" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <rect x="96" y="408" width="76" height="18" rx="4" fill="#dcfce7"/>
+    <text x="134" y="421" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">PRIMARY</text>
+    <text x="264" y="421" text-anchor="end" font-size="10.5" fill="#64748b">:27017</text>
+    <text x="180" y="444" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">cfg-1</text>
+    <rect x="98" y="458" width="164" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="180" y="472" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">vol: cfg1_data</text>
+    <text x="180" y="484" text-anchor="middle" font-size="10" fill="#64748b">→ /data/configdb</text>
+
+    <!-- cfg-2 -->
+    <rect x="296" y="400" width="188" height="98" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+    <rect x="306" y="408" width="84" height="18" rx="4" fill="#e2e8f0"/>
+    <text x="348" y="421" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">SECONDARY</text>
+    <text x="474" y="421" text-anchor="end" font-size="10.5" fill="#64748b">:27017</text>
+    <text x="390" y="444" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">cfg-2</text>
+    <rect x="308" y="458" width="164" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="390" y="472" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">vol: cfg2_data</text>
+    <text x="390" y="484" text-anchor="middle" font-size="10" fill="#64748b">→ /data/configdb</text>
+
+    <!-- cfg-3 -->
+    <rect x="506" y="400" width="188" height="98" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+    <rect x="516" y="408" width="84" height="18" rx="4" fill="#e2e8f0"/>
+    <text x="558" y="421" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">SECONDARY</text>
+    <text x="684" y="421" text-anchor="end" font-size="10.5" fill="#64748b">:27017</text>
+    <text x="600" y="444" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">cfg-3</text>
+    <rect x="518" y="458" width="164" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="600" y="472" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">vol: cfg3_data</text>
+    <text x="600" y="484" text-anchor="middle" font-size="10" fill="#64748b">→ /data/configdb</text>
+
+    <!-- Repl arrows -->
+    <line x1="274" y1="448" x2="296" y2="448" stroke="#0d9488" stroke-width="1.5"/>
+    <line x1="484" y1="448" x2="506" y2="448" stroke="#0d9488" stroke-width="1.5"/>
+  </g>
+
+  <!-- Row 2 right: Shared keyfile & Init DAG -->
+  <g filter="url(#shadow)">
+    <rect x="742" y="354" width="600" height="162" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <rect x="742" y="354" width="600" height="30" rx="10" fill="#d97706"/>
+    <rect x="742" y="372" width="600" height="12" fill="#d97706"/>
+    <text x="762" y="374" font-size="13.5" font-weight="700" fill="#ffffff">Sdílený keyfile a pořadí startu (jednorázové init služby)</text>
+
+    <!-- Keyfile volume pill -->
+    <rect x="760" y="396" width="564" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="1042" y="418" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Volume: mongo_keyfile  •  756 B base64  •  chmod 400, chown 999:999  •  :ro do všech mongod &amp; mongos</text>
+
+    <!-- Step 1 -->
+    <rect x="760" y="446" width="118" height="56" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="819" y="465" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">1. mongo-keyfile</text>
+    <text x="819" y="480" text-anchor="middle" font-size="10" fill="#475569">init-keyfile.sh</text>
+    <text x="819" y="493" text-anchor="middle" font-size="9.5" fill="#64748b">generuje keyfile</text>
+
+    <line x1="878" y1="474" x2="898" y2="474" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+    <!-- Step 2 -->
+    <rect x="900" y="446" width="166" height="56" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="983" y="464" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">2. init-cfg, init-shard1–3</text>
+    <text x="983" y="479" text-anchor="middle" font-size="10" fill="#475569">init-rs.sh / init-rs.js</text>
+    <text x="983" y="493" text-anchor="middle" font-size="9.5" fill="#64748b">network_mode: service:*</text>
+
+    <line x1="1066" y1="474" x2="1086" y2="474" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+    <!-- Step 3 -->
+    <rect x="1088" y="446" width="140" height="56" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="1158" y="464" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">3. init-cluster</text>
+    <text x="1158" y="479" text-anchor="middle" font-size="10" fill="#475569">init-db.js + /seed-data</text>
+    <text x="1158" y="493" text-anchor="middle" font-size="9.5" fill="#64748b">RBAC, schema, import</text>
+
+    <line x1="1228" y1="474" x2="1248" y2="474" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+    <!-- Step 4 -->
+    <rect x="1250" y="446" width="74" height="56" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="1287" y="468" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">4. GUI</text>
+    <text x="1287" y="483" text-anchor="middle" font-size="9.5" fill="#334155">compass-</text>
+    <text x="1287" y="494" text-anchor="middle" font-size="9.5" fill="#334155">web</text>
+  </g>
+
+  <!-- Routing bus from mongos down left gutter to all 3 shards (zero overlap over cfgRS) -->
+  <path d="M 200 278 L 46 278 L 46 544 L 1146 544" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="258" y1="544" x2="258" y2="577" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrowDark)"/>
+  <line x1="700" y1="544" x2="700" y2="577" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrowDark)"/>
+  <line x1="1146" y1="544" x2="1146" y2="577" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrowDark)"/>
+  <rect x="330" y="532" width="600" height="22" rx="5" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
+  <text x="630" y="547" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">čtení / zápis  •  measurements shard key: { station_code: "hashed" }  •  chunkSize: 1 MB (numInitialChunks: 6)</text>
+
+  <!-- SHARD 1 -->
+  <g filter="url(#shadow)">
+    <rect x="58" y="580" width="400" height="242" rx="10" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+    <rect x="58" y="580" width="400" height="32" rx="10" fill="#1e3a8a"/>
+    <rect x="58" y="598" width="400" height="14" fill="#1e3a8a"/>
+    <text x="74" y="601" font-size="14" font-weight="700" fill="#ffffff">Shard 1 – shard1rs</text>
+    <rect x="278" y="587" width="166" height="18" rx="4" fill="#facc15"/>
+    <text x="361" y="600" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">PRIMARY SHARD (air_quality)</text>
+    <text x="258" y="630" text-anchor="middle" font-size="10.5" fill="#475569">chunk: [-3,07e18 .. 3,07e18)  •  RF = 3  •  512 MiB  •  WT 0,25 GB</text>
+
+    <!-- shard1-a -->
+    <rect x="70" y="642" width="118" height="104" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="79" y="650" width="76" height="17" rx="4" fill="#e2e8f0"/>
+    <text x="117" y="662" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">SECONDARY*</text>
+    <text x="129" y="685" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">shard1-a</text>
+    <text x="129" y="700" text-anchor="middle" font-size="10" fill="#64748b">:27017</text>
+    <rect x="78" y="708" width="102" height="29" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="129" y="721" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">shard1a_data</text>
+    <text x="129" y="732" text-anchor="middle" font-size="9" fill="#64748b">→ /data/db</text>
+
+    <!-- shard1-b -->
+    <rect x="199" y="642" width="118" height="104" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+    <rect x="208" y="650" width="68" height="17" rx="4" fill="#dcfce7"/>
+    <text x="242" y="662" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">PRIMARY*</text>
+    <text x="258" y="685" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">shard1-b</text>
+    <text x="258" y="700" text-anchor="middle" font-size="10" fill="#64748b">:27017</text>
+    <rect x="207" y="708" width="102" height="29" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+    <text x="258" y="721" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">shard1b_data</text>
+    <text x="258" y="732" text-anchor="middle" font-size="9" fill="#64748b">→ /data/db</text>
+
+    <!-- shard1-c -->
+    <rect x="328" y="642" width="118" height="104" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="337" y="650" width="76" height="17" rx="4" fill="#e2e8f0"/>
+    <text x="375" y="662" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">SECONDARY</text>
+    <text x="387" y="685" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">shard1-c</text>
+    <text x="387" y="700" text-anchor="middle" font-size="10" fill="#64748b">:27017</text>
+    <rect x="336" y="708" width="102" height="29" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="387" y="721" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">shard1c_data</text>
+    <text x="387" y="732" text-anchor="middle" font-size="9" fill="#64748b">→ /data/db</text>
+
+    <line x1="188" y1="692" x2="199" y2="692" stroke="#1e40af" stroke-width="1.5"/>
+    <line x1="317" y1="692" x2="328" y2="692" stroke="#1e40af" stroke-width="1.5"/>
+
+    <!-- Data box -->
+    <rect x="70" y="758" width="376" height="52" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="258" y="778" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">measurements: 5 040 docs (33,33 %, 1,92 MiB)</text>
+    <text x="258" y="797" text-anchor="middle" font-size="10.5" fill="#334155">neshardované: stations (45), alerts (512), daily_country_summary (70)</text>
+  </g>
+
+  <!-- SHARD 2 -->
+  <g filter="url(#shadow)">
+    <rect x="500" y="580" width="400" height="242" rx="10" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+    <rect x="500" y="580" width="400" height="32" rx="10" fill="#1e3a8a"/>
+    <rect x="500" y="598" width="400" height="14" fill="#1e3a8a"/>
+    <text x="516" y="601" font-size="14" font-weight="700" fill="#ffffff">Shard 2 – shard2rs</text>
+    <text x="884" y="601" text-anchor="end" font-size="10.5" fill="#dbeafe">chunk: [3,07e18 .. MaxKey)</text>
+    <text x="700" y="630" text-anchor="middle" font-size="11" fill="#475569">--shardsvr  •  RF = 3  •  512 MiB / uzel  •  WT cache 0,25 GB</text>
+
+    <!-- shard2-a -->
+    <rect x="512" y="642" width="118" height="104" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+    <rect x="521" y="650" width="66" height="17" rx="4" fill="#dcfce7"/>
+    <text x="554" y="662" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">PRIMARY</text>
+    <text x="571" y="685" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">shard2-a</text>
+    <text x="571" y="700" text-anchor="middle" font-size="10" fill="#64748b">:27017</text>
+    <rect x="520" y="708" width="102" height="29" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+    <text x="571" y="721" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">shard2a_data</text>
+    <text x="571" y="732" text-anchor="middle" font-size="9" fill="#64748b">→ /data/db</text>
+
+    <!-- shard2-b -->
+    <rect x="641" y="642" width="118" height="104" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="650" y="650" width="76" height="17" rx="4" fill="#e2e8f0"/>
+    <text x="688" y="662" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">SECONDARY</text>
+    <text x="700" y="685" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">shard2-b</text>
+    <text x="700" y="700" text-anchor="middle" font-size="10" fill="#64748b">:27017</text>
+    <rect x="649" y="708" width="102" height="29" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="700" y="721" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">shard2b_data</text>
+    <text x="700" y="732" text-anchor="middle" font-size="9" fill="#64748b">→ /data/db</text>
+
+    <!-- shard2-c -->
+    <rect x="770" y="642" width="118" height="104" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="779" y="650" width="76" height="17" rx="4" fill="#e2e8f0"/>
+    <text x="817" y="662" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">SECONDARY</text>
+    <text x="829" y="685" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">shard2-c</text>
+    <text x="829" y="700" text-anchor="middle" font-size="10" fill="#64748b">:27017</text>
+    <rect x="778" y="708" width="102" height="29" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="829" y="721" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">shard2c_data</text>
+    <text x="829" y="732" text-anchor="middle" font-size="9" fill="#64748b">→ /data/db</text>
+
+    <line x1="630" y1="692" x2="641" y2="692" stroke="#1e40af" stroke-width="1.5"/>
+    <line x1="759" y1="692" x2="770" y2="692" stroke="#1e40af" stroke-width="1.5"/>
+
+    <!-- Data box -->
+    <rect x="512" y="758" width="376" height="52" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="700" y="778" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">measurements: 4 368 docs (28,88 %, 1,67 MiB)</text>
+    <text x="700" y="797" text-anchor="middle" font-size="10.5" fill="#334155">13 stanic × 336 h  •  1 chunk  •  0 orphans  •  1 MB maxChunkSize</text>
+  </g>
+
+  <!-- SHARD 3 -->
+  <g filter="url(#shadow)">
+    <rect x="942" y="580" width="400" height="242" rx="10" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+    <rect x="942" y="580" width="400" height="32" rx="10" fill="#1e3a8a"/>
+    <rect x="942" y="598" width="400" height="14" fill="#1e3a8a"/>
+    <text x="958" y="601" font-size="14" font-weight="700" fill="#ffffff">Shard 3 – shard3rs</text>
+    <text x="1326" y="601" text-anchor="end" font-size="10.5" fill="#dbeafe">chunk: [MinKey .. -3,07e18)</text>
+    <text x="1142" y="630" text-anchor="middle" font-size="11" fill="#475569">--shardsvr  •  RF = 3  •  512 MiB / uzel  •  WT cache 0,25 GB</text>
+
+    <!-- shard3-a -->
+    <rect x="954" y="642" width="118" height="104" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+    <rect x="963" y="650" width="66" height="17" rx="4" fill="#dcfce7"/>
+    <text x="996" y="662" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">PRIMARY</text>
+    <text x="1013" y="685" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">shard3-a</text>
+    <text x="1013" y="700" text-anchor="middle" font-size="10" fill="#64748b">:27017</text>
+    <rect x="962" y="708" width="102" height="29" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+    <text x="1013" y="721" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">shard3a_data</text>
+    <text x="1013" y="732" text-anchor="middle" font-size="9" fill="#64748b">→ /data/db</text>
+
+    <!-- shard3-b -->
+    <rect x="1083" y="642" width="118" height="104" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="1092" y="650" width="76" height="17" rx="4" fill="#e2e8f0"/>
+    <text x="1130" y="662" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">SECONDARY</text>
+    <text x="1142" y="685" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">shard3-b</text>
+    <text x="1142" y="700" text-anchor="middle" font-size="10" fill="#64748b">:27017</text>
+    <rect x="1091" y="708" width="102" height="29" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="1142" y="721" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">shard3b_data</text>
+    <text x="1142" y="732" text-anchor="middle" font-size="9" fill="#64748b">→ /data/db</text>
+
+    <!-- shard3-c -->
+    <rect x="1212" y="642" width="118" height="104" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="1221" y="650" width="76" height="17" rx="4" fill="#e2e8f0"/>
+    <text x="1259" y="662" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">SECONDARY</text>
+    <text x="1271" y="685" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">shard3-c</text>
+    <text x="1271" y="700" text-anchor="middle" font-size="10" fill="#64748b">:27017</text>
+    <rect x="1220" y="708" width="102" height="29" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="1271" y="721" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">shard3c_data</text>
+    <text x="1271" y="732" text-anchor="middle" font-size="9" fill="#64748b">→ /data/db</text>
+
+    <line x1="1072" y1="692" x2="1083" y2="692" stroke="#1e40af" stroke-width="1.5"/>
+    <line x1="1201" y1="692" x2="1212" y2="692" stroke="#1e40af" stroke-width="1.5"/>
+
+    <!-- Data box -->
+    <rect x="954" y="758" width="376" height="52" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="1142" y="778" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">measurements: 5 712 docs (37,77 %, 2,19 MiB)</text>
+    <text x="1142" y="797" text-anchor="middle" font-size="10.5" fill="#334155">17 stanic × 336 h (vč. PL-KRK-01, CZ-PRG-01)  •  1 chunk  •  0 orphans</text>
+  </g>
+
+  <!-- Internal note bar inside mongo-net -->
+  <text x="700" y="856" text-anchor="middle" font-size="11.5" fill="#334155">Interní uzly (cfg-*, shard*-*) nemají publikované porty na hostiteli — veškerá komunikace probíhá přes mongo-net. Zabezpečení: keyfile + SCRAM-SHA-256 (bez TLS).</text>
+
+  <!-- Legend / footer -->
+  <rect x="28" y="896" width="1344" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="44" y="910" width="16" height="16" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="66" y="923" font-size="11" fill="#0f172a">PRIMARY</text>
+
+  <rect x="134" y="910" width="16" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="156" y="923" font-size="11" fill="#0f172a">SECONDARY</text>
+
+  <rect x="242" y="910" width="16" height="16" rx="3" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="264" y="923" font-size="11" fill="#0f172a">Config RS (/data/configdb)</text>
+
+  <rect x="424" y="910" width="16" height="16" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="446" y="923" font-size="11" fill="#0f172a">Keyfile / Init služby</text>
+
+  <rect x="572" y="910" width="16" height="16" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="594" y="923" font-size="11" fill="#0f172a">Compass Web</text>
+
+  <text x="1354" y="923" text-anchor="end" font-size="10.5" fill="#475569">* Stav po simulaci výpadku shard1-a (Dotaz 15): shard1-b převzal roli PRIMARY, shard1-a se vrátil jako SECONDARY.</text>
+</svg>
