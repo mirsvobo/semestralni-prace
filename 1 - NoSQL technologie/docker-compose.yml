@@ -1,6 +1,471 @@
-# Celé řešení 1. části se spouští příkazem: docker compose up -d
-# Konfigurovatelné hodnoty (verze obrazů, hesla, porty, cesty) načítejte ze souboru .env.
-# Bez atributu version, verze obrazů explicitně (tag latest je zakázán),
-# healthcheck u každé databázové služby, inicializační služby přes depends_on s podmínkami.
+# MongoDB 8.0.40 Sharded Cluster – monitoring kvality ovzduší ve střední Evropě
+# Spuštění: cp .env.example .env && docker compose up -d
+# (Ve Windows PowerShell: Copy-Item .env.example .env; docker compose up -d)
 
-services: {}
+x-mongod-common: &mongod-common
+  image: mongo:${MONGO_VERSION}
+  restart: unless-stopped
+  mem_limit: ${NODE_MEM_LIMIT:-512m}
+  depends_on:
+    mongo-keyfile:
+      condition: service_completed_successfully
+  healthcheck:
+    test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ ping: 1 }).ok ? 0 : 1)"]
+    interval: 20s
+    timeout: 5s
+    retries: 10
+    start_period: 15s
+    start_interval: 3s
+  networks:
+    - mongo-net
+
+x-init-rs-common: &init-rs-common
+  image: mongo:${MONGO_VERSION}
+  restart: "no"
+  mem_limit: 256m
+  volumes:
+    - ./scripts:/scripts:ro
+  command: ["sh", "/scripts/init-rs.sh"]
+
+services:
+  # ------------------------------------------------------------------
+  # 1) Jednorázová generace keyfile pro interní autentizaci (756 B)
+  # ------------------------------------------------------------------
+  mongo-keyfile:
+    image: mongo:${MONGO_VERSION}
+    restart: "no"
+    mem_limit: 128m
+    volumes:
+      - mongo_keyfile:/keyfile
+      - ./scripts/init-keyfile.sh:/init-keyfile.sh:ro
+    command: ["sh", "/init-keyfile.sh"]
+
+  # ------------------------------------------------------------------
+  # 2) Config Server Replica Set (cfgRS) – 3 uzly
+  # ------------------------------------------------------------------
+  cfg-1:
+    <<: *mongod-common
+    hostname: cfg-1
+    command:
+      - mongod
+      - --configsvr
+      - --replSet
+      - cfgRS
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - cfg1_data:/data/configdb
+      - mongo_keyfile:/etc/mongo:ro
+
+  cfg-2:
+    <<: *mongod-common
+    hostname: cfg-2
+    command:
+      - mongod
+      - --configsvr
+      - --replSet
+      - cfgRS
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - cfg2_data:/data/configdb
+      - mongo_keyfile:/etc/mongo:ro
+
+  cfg-3:
+    <<: *mongod-common
+    hostname: cfg-3
+    command:
+      - mongod
+      - --configsvr
+      - --replSet
+      - cfgRS
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - cfg3_data:/data/configdb
+      - mongo_keyfile:/etc/mongo:ro
+
+  # ------------------------------------------------------------------
+  # 3) Shard 1 Replica Set (shard1rs) – 3 uzly
+  # ------------------------------------------------------------------
+  shard1-a:
+    <<: *mongod-common
+    hostname: shard1-a
+    command:
+      - mongod
+      - --shardsvr
+      - --replSet
+      - shard1rs
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - shard1a_data:/data/db
+      - mongo_keyfile:/etc/mongo:ro
+
+  shard1-b:
+    <<: *mongod-common
+    hostname: shard1-b
+    command:
+      - mongod
+      - --shardsvr
+      - --replSet
+      - shard1rs
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - shard1b_data:/data/db
+      - mongo_keyfile:/etc/mongo:ro
+
+  shard1-c:
+    <<: *mongod-common
+    hostname: shard1-c
+    command:
+      - mongod
+      - --shardsvr
+      - --replSet
+      - shard1rs
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - shard1c_data:/data/db
+      - mongo_keyfile:/etc/mongo:ro
+
+  # ------------------------------------------------------------------
+  # 4) Shard 2 Replica Set (shard2rs) – 3 uzly
+  # ------------------------------------------------------------------
+  shard2-a:
+    <<: *mongod-common
+    hostname: shard2-a
+    command:
+      - mongod
+      - --shardsvr
+      - --replSet
+      - shard2rs
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - shard2a_data:/data/db
+      - mongo_keyfile:/etc/mongo:ro
+
+  shard2-b:
+    <<: *mongod-common
+    hostname: shard2-b
+    command:
+      - mongod
+      - --shardsvr
+      - --replSet
+      - shard2rs
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - shard2b_data:/data/db
+      - mongo_keyfile:/etc/mongo:ro
+
+  shard2-c:
+    <<: *mongod-common
+    hostname: shard2-c
+    command:
+      - mongod
+      - --shardsvr
+      - --replSet
+      - shard2rs
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - shard2c_data:/data/db
+      - mongo_keyfile:/etc/mongo:ro
+
+  # ------------------------------------------------------------------
+  # 5) Shard 3 Replica Set (shard3rs) – 3 uzly
+  # ------------------------------------------------------------------
+  shard3-a:
+    <<: *mongod-common
+    hostname: shard3-a
+    command:
+      - mongod
+      - --shardsvr
+      - --replSet
+      - shard3rs
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - shard3a_data:/data/db
+      - mongo_keyfile:/etc/mongo:ro
+
+  shard3-b:
+    <<: *mongod-common
+    hostname: shard3-b
+    command:
+      - mongod
+      - --shardsvr
+      - --replSet
+      - shard3rs
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - shard3b_data:/data/db
+      - mongo_keyfile:/etc/mongo:ro
+
+  shard3-c:
+    <<: *mongod-common
+    hostname: shard3-c
+    command:
+      - mongod
+      - --shardsvr
+      - --replSet
+      - shard3rs
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+      - --wiredTigerCacheSizeGB
+      - ${WT_CACHE_SIZE_GB:-0.25}
+    volumes:
+      - shard3c_data:/data/db
+      - mongo_keyfile:/etc/mongo:ro
+
+  # ------------------------------------------------------------------
+  # 6) Inicializace replikačních sad přes sdílený loopback (localhost exception)
+  # ------------------------------------------------------------------
+  init-cfg:
+    <<: *init-rs-common
+    network_mode: "service:cfg-1"
+    environment:
+      RS_NAME: cfgRS
+      IS_CONFIGSVR: "true"
+      RS_MEMBERS: cfg-1:27017,cfg-2:27017,cfg-3:27017
+      MONGO_ADMIN_USER: ${MONGO_ADMIN_USER}
+      MONGO_ADMIN_PASSWORD: ${MONGO_ADMIN_PASSWORD}
+    depends_on:
+      cfg-1:
+        condition: service_healthy
+      cfg-2:
+        condition: service_healthy
+      cfg-3:
+        condition: service_healthy
+
+  init-shard1:
+    <<: *init-rs-common
+    network_mode: "service:shard1-a"
+    environment:
+      RS_NAME: shard1rs
+      IS_CONFIGSVR: "false"
+      RS_MEMBERS: shard1-a:27017,shard1-b:27017,shard1-c:27017
+      MONGO_ADMIN_USER: ${MONGO_ADMIN_USER}
+      MONGO_ADMIN_PASSWORD: ${MONGO_ADMIN_PASSWORD}
+    depends_on:
+      shard1-a:
+        condition: service_healthy
+      shard1-b:
+        condition: service_healthy
+      shard1-c:
+        condition: service_healthy
+
+  init-shard2:
+    <<: *init-rs-common
+    network_mode: "service:shard2-a"
+    environment:
+      RS_NAME: shard2rs
+      IS_CONFIGSVR: "false"
+      RS_MEMBERS: shard2-a:27017,shard2-b:27017,shard2-c:27017
+      MONGO_ADMIN_USER: ${MONGO_ADMIN_USER}
+      MONGO_ADMIN_PASSWORD: ${MONGO_ADMIN_PASSWORD}
+    depends_on:
+      shard2-a:
+        condition: service_healthy
+      shard2-b:
+        condition: service_healthy
+      shard2-c:
+        condition: service_healthy
+
+  init-shard3:
+    <<: *init-rs-common
+    network_mode: "service:shard3-a"
+    environment:
+      RS_NAME: shard3rs
+      IS_CONFIGSVR: "false"
+      RS_MEMBERS: shard3-a:27017,shard3-b:27017,shard3-c:27017
+      MONGO_ADMIN_USER: ${MONGO_ADMIN_USER}
+      MONGO_ADMIN_PASSWORD: ${MONGO_ADMIN_PASSWORD}
+    depends_on:
+      shard3-a:
+        condition: service_healthy
+      shard3-b:
+        condition: service_healthy
+      shard3-c:
+        condition: service_healthy
+
+  # ------------------------------------------------------------------
+  # 7) Směrovač mongos (jediný databázový port zveřejněný na hostiteli)
+  # ------------------------------------------------------------------
+  mongos:
+    image: mongo:${MONGO_VERSION}
+    restart: unless-stopped
+    hostname: mongos
+    mem_limit: ${MONGOS_MEM_LIMIT:-384m}
+    command:
+      - mongos
+      - --configdb
+      - cfgRS/cfg-1:27017,cfg-2:27017,cfg-3:27017
+      - --port
+      - "27017"
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo/mongodb-keyfile
+    ports:
+      - "${MONGOS_PORT:-27017}:27017"
+    environment:
+      MONGO_DB: ${MONGO_DB}
+      MONGO_ADMIN_USER: ${MONGO_ADMIN_USER}
+      MONGO_ADMIN_PASSWORD: ${MONGO_ADMIN_PASSWORD}
+    volumes:
+      - mongo_keyfile:/etc/mongo:ro
+      - ./scripts:/scripts:ro
+    depends_on:
+      mongo-keyfile:
+        condition: service_completed_successfully
+      init-cfg:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ ping: 1 }).ok ? 0 : 1)"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+      start_interval: 3s
+    networks:
+      - mongo-net
+
+  # ------------------------------------------------------------------
+  # 8) Registrace shardů, uživatelé, $jsonSchema, sharding, indexy a import dat
+  # ------------------------------------------------------------------
+  init-cluster:
+    image: mongo:${MONGO_VERSION}
+    restart: "no"
+    mem_limit: 384m
+    environment:
+      MONGO_DB: ${MONGO_DB}
+      MONGO_ADMIN_USER: ${MONGO_ADMIN_USER}
+      MONGO_ADMIN_PASSWORD: ${MONGO_ADMIN_PASSWORD}
+      MONGO_WRITER_USER: ${MONGO_WRITER_USER}
+      MONGO_WRITER_PASSWORD: ${MONGO_WRITER_PASSWORD}
+      MONGO_READER_USER: ${MONGO_READER_USER}
+      MONGO_READER_PASSWORD: ${MONGO_READER_PASSWORD}
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./data:/seed-data:ro
+    command: ["sh", "/scripts/init-cluster.sh"]
+    depends_on:
+      mongos:
+        condition: service_healthy
+      init-shard1:
+        condition: service_completed_successfully
+      init-shard2:
+        condition: service_completed_successfully
+      init-shard3:
+        condition: service_completed_successfully
+    networks:
+      - mongo-net
+
+  # ------------------------------------------------------------------
+  # 9) Webové rozhraní MongoDB Compass Web (připojené na mongos v interní síti)
+  # ------------------------------------------------------------------
+  compass-web:
+    image: haohanyang/compass-web:${COMPASS_VERSION}
+    restart: unless-stopped
+    mem_limit: ${COMPASS_MEM_LIMIT:-512m}
+    ports:
+      - "${COMPASS_PORT:-8085}:8080"
+    environment:
+      CW_MONGO_URI: mongodb://${MONGO_ADMIN_USER}:${MONGO_ADMIN_PASSWORD}@mongos:27017/?authSource=admin
+      CW_ENABLE_SHELL: "true"
+      CW_ENABLE_EDIT_CONNECTIONS: "true"
+    depends_on:
+      mongos:
+        condition: service_healthy
+      init-cluster:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+      start_interval: 3s
+    networks:
+      - mongo-net
+
+networks:
+  mongo-net:
+    driver: bridge
+
+volumes:
+  mongo_keyfile:
+  cfg1_data:
+  cfg2_data:
+  cfg3_data:
+  shard1a_data:
+  shard1b_data:
+  shard1c_data:
+  shard2a_data:
+  shard2b_data:
+  shard2c_data:
+  shard3a_data:
+  shard3b_data:
+  shard3c_data:
