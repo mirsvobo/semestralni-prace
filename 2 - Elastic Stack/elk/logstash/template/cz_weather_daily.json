@@ -1,0 +1,57 @@
+{
+  "index_patterns": ["cz_weather_daily"],
+  "priority": 500,
+  "_meta": {
+    "description": "Composable index template for CHMU daily regional weather (2024-2025, lookup mode for ES|QL LOOKUP JOIN)"
+  },
+  "template": {
+    "settings": {
+      "index.mode": "lookup",
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "region_date": { "type": "keyword" },
+        "weather_date": {
+          "type": "date",
+          "format": "strict_date_optional_time||yyyy-MM-dd"
+        },
+        "year": { "type": "integer" },
+        "month": { "type": "integer" },
+        "season": { "type": "keyword" },
+        "region_code": { "type": "keyword" },
+        "region_name": { "type": "keyword" },
+        "station_wsi": { "type": "keyword" },
+        "station_name": {
+          "type": "text",
+          "analyzer": "czech",
+          "fields": {
+            "keyword": { "type": "keyword", "ignore_above": 512 }
+          }
+        },
+        "station_elevation_m": { "type": "float" },
+        "station_lat": { "type": "float" },
+        "station_lon": { "type": "float" },
+        "station_location": { "type": "geo_point" },
+        "temp_avg_c": { "type": "float" },
+        "temp_min_c": { "type": "float" },
+        "temp_max_c": { "type": "float" },
+        "precip_mm": { "type": "float" },
+        "snow_cm": { "type": "float" },
+        "wind_speed_ms": { "type": "float" },
+        "is_frost_day": { "type": "boolean" },
+        "has_snow_cover": { "type": "boolean" },
+        "weather_regime": { "type": "keyword" },
+        "weather_summary": {
+          "type": "text",
+          "analyzer": "czech",
+          "fields": {
+            "keyword": { "type": "keyword", "ignore_above": 512 }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "index_patterns": ["cz_districts_stats"],
+  "priority": 500,
+  "_meta": {
+    "description": "Composable index template for CSU district traffic and population statistics (2024-2025, lookup mode for ES|QL LOOKUP JOIN)"
+  },
+  "template": {
+    "settings": {
+      "index.mode": "lookup",
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "district_year": { "type": "keyword" },
+        "year": { "type": "integer" },
+        "district_code": { "type": "keyword" },
+        "district_cis_code": { "type": "keyword" },
+        "district_name": { "type": "keyword" },
+        "region_code": { "type": "keyword" },
+        "region_name": { "type": "keyword" },
+        "centroid_lat": { "type": "float" },
+        "centroid_lon": { "type": "float" },
+        "district_centroid": { "type": "geo_point" },
+        "population": { "type": "integer" },
+        "official_accidents_total": { "type": "integer" },
+        "official_alcohol_accidents": { "type": "integer" },
+        "official_damage_thousand_czk": { "type": "float" },
+        "official_fatalities": { "type": "integer" },
+        "official_serious_injuries": { "type": "integer" },
+        "official_light_injuries": { "type": "integer" },
+        "accidents_per_10k_inhabitants": { "type": "float" },
+        "alcohol_share_pct": { "type": "float" },
+        "risk_tier": { "type": "keyword" },
+        "district_profile": {
+          "type": "text",
+          "analyzer": "czech",
+          "fields": {
+            "keyword": { "type": "keyword", "ignore_above": 512 }
+          }
+        }
+      }
+    }
+  }
+}

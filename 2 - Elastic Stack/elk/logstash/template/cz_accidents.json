@@ -1,0 +1,76 @@
+{
+  "index_patterns": ["cz_accidents"],
+  "priority": 500,
+  "_meta": {
+    "description": "Composable index template for Czech traffic accidents (Policie CR, 2024-2025)"
+  },
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 1
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "accident_id": { "type": "keyword" },
+        "accident_datetime": {
+          "type": "date",
+          "format": "strict_date_optional_time||epoch_millis"
+        },
+        "accident_date": {
+          "type": "date",
+          "format": "strict_date_optional_time||yyyy-MM-dd"
+        },
+        "year": { "type": "integer" },
+        "month": { "type": "integer" },
+        "day_of_week": { "type": "keyword" },
+        "is_weekend": { "type": "boolean" },
+        "accident_hour": { "type": "integer" },
+        "hour_known": { "type": "boolean" },
+        "time_of_day": { "type": "keyword" },
+        "region_code": { "type": "keyword" },
+        "region_name": { "type": "keyword" },
+        "district_code": { "type": "keyword" },
+        "district_name": { "type": "keyword" },
+        "municipality_code": { "type": "keyword" },
+        "municipality_name": {
+          "type": "text",
+          "analyzer": "czech",
+          "fields": {
+            "keyword": { "type": "keyword", "ignore_above": 512 }
+          }
+        },
+        "region_date": { "type": "keyword" },
+        "district_year": { "type": "keyword" },
+        "latitude": { "type": "float" },
+        "longitude": { "type": "float" },
+        "location": { "type": "geo_point" },
+        "severity_code": { "type": "keyword" },
+        "severity_category": { "type": "keyword" },
+        "fatalities": { "type": "integer" },
+        "serious_injuries": { "type": "integer" },
+        "light_injuries": { "type": "integer" },
+        "total_casualties": { "type": "integer" },
+        "damage_czk": { "type": "long" },
+        "accident_type_code": { "type": "keyword" },
+        "accident_type": { "type": "keyword" },
+        "cause_code": { "type": "keyword" },
+        "cause_group": { "type": "keyword" },
+        "cause_detail": {
+          "type": "text",
+          "analyzer": "czech",
+          "fields": {
+            "keyword": { "type": "keyword", "ignore_above": 512 }
+          }
+        },
+        "accident_summary": {
+          "type": "text",
+          "analyzer": "czech",
+          "fields": {
+            "keyword": { "type": "keyword", "ignore_above": 512 }
+          }
+        }
+      }
+    }
+  }
+}
