@@ -1,0 +1,6 @@
+# Celé řešení 1. části se spouští příkazem: docker compose up -d
+# Konfigurovatelné hodnoty (verze obrazů, hesla, porty, cesty) načítejte ze souboru .env.
+# Bez atributu version, verze obrazů explicitně (tag latest je zakázán),
+# healthcheck u každé databázové služby, inicializační služby přes depends_on s podmínkami.
+
+services: {}

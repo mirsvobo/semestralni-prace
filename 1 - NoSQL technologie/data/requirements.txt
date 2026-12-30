@@ -1,0 +1,2 @@
+# Knihovny Pythonu použité v analýze dat včetně verzí, např.:
+# pandas==X.Y.Z

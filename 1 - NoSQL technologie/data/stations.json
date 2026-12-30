@@ -1,0 +1,2207 @@
+[
+  {
+    "_id": "CZ-PRG-01",
+    "station_code": "CZ-PRG-01",
+    "name": "Praha – Smíchov",
+    "city": "Praha",
+    "country": "CZ",
+    "region": "Hlavní město Praha",
+    "station_type": "traffic",
+    "elevation_m": 198,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        14.4036,
+        50.0731
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-01"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-30"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-29"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-27"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-25"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-24"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-KLD-01",
+    "station_code": "CZ-KLD-01",
+    "name": "Kladno – Švermov",
+    "city": "Kladno",
+    "country": "CZ",
+    "region": "Středočeský kraj",
+    "station_type": "suburban",
+    "elevation_m": 355,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        14.1153,
+        50.1636
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-18"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-17"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-15"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-13"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-12"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-10"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-BRN-01",
+    "station_code": "CZ-BRN-01",
+    "name": "Brno – Svatoplukova",
+    "city": "Brno",
+    "country": "CZ",
+    "region": "Jihomoravský kraj",
+    "station_type": "traffic",
+    "elevation_m": 215,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        16.6401,
+        49.2089
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-05"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-03"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-01"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-30"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-29"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-27"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-KVA-01",
+    "station_code": "CZ-KVA-01",
+    "name": "Karlovy Vary – Rybáře",
+    "city": "Karlovy Vary",
+    "country": "CZ",
+    "region": "Karlovarský kraj",
+    "station_type": "suburban",
+    "elevation_m": 380,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.8712,
+        50.2325
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-22"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-20"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-18"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-17"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-15"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-14"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-OSR-01",
+    "station_code": "CZ-OSR-01",
+    "name": "Ostrava – Přívoz",
+    "city": "Ostrava",
+    "country": "CZ",
+    "region": "Moravskoslezský kraj",
+    "station_type": "urban",
+    "elevation_m": 206,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        18.2683,
+        49.8565
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-08"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-06"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-05"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-03"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-02"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-01"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-KAR-01",
+    "station_code": "CZ-KAR-01",
+    "name": "Karviná – ZÚ",
+    "city": "Karviná",
+    "country": "CZ",
+    "region": "Moravskoslezský kraj",
+    "station_type": "urban",
+    "elevation_m": 232,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        18.5417,
+        49.854
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-25"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-23"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-22"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-20"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-19"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-18"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-OPA-01",
+    "station_code": "CZ-OPA-01",
+    "name": "Opava – Kateřinky",
+    "city": "Opava",
+    "country": "CZ",
+    "region": "Moravskoslezský kraj",
+    "station_type": "suburban",
+    "elevation_m": 255,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        17.9164,
+        49.9486
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-11"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-10"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-08"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-07"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-06"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-04"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-PLZ-01",
+    "station_code": "CZ-PLZ-01",
+    "name": "Plzeň – Slovany",
+    "city": "Plzeň",
+    "country": "CZ",
+    "region": "Plzeňský kraj",
+    "station_type": "urban",
+    "elevation_m": 330,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        13.3958,
+        49.7267
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-28"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-27"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-25"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-24"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-23"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-21"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-LIB-01",
+    "station_code": "CZ-LIB-01",
+    "name": "Liberec – Rochlice",
+    "city": "Liberec",
+    "country": "CZ",
+    "region": "Liberecký kraj",
+    "station_type": "urban",
+    "elevation_m": 395,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        15.0686,
+        50.7536
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-15"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-13"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-12"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-11"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-09"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-07"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-OLO-01",
+    "station_code": "CZ-OLO-01",
+    "name": "Olomouc – Šmeralova",
+    "city": "Olomouc",
+    "country": "CZ",
+    "region": "Olomoucký kraj",
+    "station_type": "urban",
+    "elevation_m": 215,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        17.2625,
+        49.5917
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-01"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-30"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-29"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-28"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-26"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-24"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-UST-01",
+    "station_code": "CZ-UST-01",
+    "name": "Ústí nad Labem – město",
+    "city": "Ústí nad Labem",
+    "country": "CZ",
+    "region": "Ústecký kraj",
+    "station_type": "traffic",
+    "elevation_m": 145,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        14.0323,
+        50.6607
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-18"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-17"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-16"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-14"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-12"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-11"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-HKR-01",
+    "station_code": "CZ-HKR-01",
+    "name": "Hradec Králové – Brněnská",
+    "city": "Hradec Králové",
+    "country": "CZ",
+    "region": "Královéhradecký kraj",
+    "station_type": "traffic",
+    "elevation_m": 242,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        15.8475,
+        50.1972
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-05"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-04"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-02"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-31"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-29"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-28"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-PCE-01",
+    "station_code": "CZ-PCE-01",
+    "name": "Pardubice – Dukla",
+    "city": "Pardubice",
+    "country": "CZ",
+    "region": "Pardubický kraj",
+    "station_type": "urban",
+    "elevation_m": 226,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        15.7644,
+        50.0256
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-22"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-21"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-19"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-17"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-16"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-14"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-CBU-01",
+    "station_code": "CZ-CBU-01",
+    "name": "České Budějovice – Antala Staška",
+    "city": "České Budějovice",
+    "country": "CZ",
+    "region": "Jihočeský kraj",
+    "station_type": "urban",
+    "elevation_m": 388,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        14.4803,
+        48.9839
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-09"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-07"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-05"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-04"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-02"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-01"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-ZLN-01",
+    "station_code": "CZ-ZLN-01",
+    "name": "Zlín – Smetanova",
+    "city": "Zlín",
+    "country": "CZ",
+    "region": "Zlínský kraj",
+    "station_type": "urban",
+    "elevation_m": 235,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        17.6628,
+        49.2244
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-26"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-24"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-22"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-21"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-19"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-18"
+      }
+    ]
+  },
+  {
+    "_id": "CZ-KOS-01",
+    "station_code": "CZ-KOS-01",
+    "name": "Košetice – Observatoř",
+    "city": "Košetice",
+    "country": "CZ",
+    "region": "Kraj Vysočina",
+    "station_type": "background",
+    "elevation_m": 534,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        15.0803,
+        49.5733
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-12"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-10"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-09"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-07"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-06"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-05"
+      }
+    ]
+  },
+  {
+    "_id": "SK-BTS-01",
+    "station_code": "SK-BTS-01",
+    "name": "Bratislava – Trnavské mýto",
+    "city": "Bratislava",
+    "country": "SK",
+    "region": "Bratislavský kraj",
+    "station_type": "traffic",
+    "elevation_m": 139,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        17.1286,
+        48.1583
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-29"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-27"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-26"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-24"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-23"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-22"
+      }
+    ]
+  },
+  {
+    "_id": "SK-TRN-01",
+    "station_code": "SK-TRN-01",
+    "name": "Trnava – Kollárova",
+    "city": "Trnava",
+    "country": "SK",
+    "region": "Trnavský kraj",
+    "station_type": "suburban",
+    "elevation_m": 146,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        17.5833,
+        48.3709
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-15"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-14"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-12"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-11"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-10"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-08"
+      }
+    ]
+  },
+  {
+    "_id": "SK-NTR-01",
+    "station_code": "SK-NTR-01",
+    "name": "Nitra – Janíkovce",
+    "city": "Nitra",
+    "country": "SK",
+    "region": "Nitriansky kraj",
+    "station_type": "suburban",
+    "elevation_m": 149,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        18.1319,
+        48.2856
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-02"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-31"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-29"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-28"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-27"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-25"
+      }
+    ]
+  },
+  {
+    "_id": "SK-ZIL-01",
+    "station_code": "SK-ZIL-01",
+    "name": "Žilina – Obežná",
+    "city": "Žilina",
+    "country": "SK",
+    "region": "Žilinský kraj",
+    "station_type": "urban",
+    "elevation_m": 355,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        18.7706,
+        49.2117
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-19"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-17"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-16"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-15"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-13"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-11"
+      }
+    ]
+  },
+  {
+    "_id": "SK-BBY-01",
+    "station_code": "SK-BBY-01",
+    "name": "Banská Bystrica – Štefánikovo nábrežie",
+    "city": "Banská Bystrica",
+    "country": "SK",
+    "region": "Banskobystrický kraj",
+    "station_type": "traffic",
+    "elevation_m": 346,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        19.1525,
+        48.7336
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-05"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-04"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-03"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-01"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-30"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-28"
+      }
+    ]
+  },
+  {
+    "_id": "SK-KSC-01",
+    "station_code": "SK-KSC-01",
+    "name": "Košice – Štefánikova",
+    "city": "Košice",
+    "country": "SK",
+    "region": "Košický kraj",
+    "station_type": "traffic",
+    "elevation_m": 208,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        21.2611,
+        48.7222
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-22"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-21"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-20"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-18"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-16"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-15"
+      }
+    ]
+  },
+  {
+    "_id": "SK-POP-01",
+    "station_code": "SK-POP-01",
+    "name": "Stará Lesná – EMEP",
+    "city": "Vysoké Tatry",
+    "country": "SK",
+    "region": "Prešovský kraj",
+    "station_type": "background",
+    "elevation_m": 808,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        20.2886,
+        49.1519
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-09"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-08"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-06"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-04"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-03"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-01"
+      }
+    ]
+  },
+  {
+    "_id": "PL-WAW-01",
+    "station_code": "PL-WAW-01",
+    "name": "Warszawa – Aleja Niepodległości",
+    "city": "Warszawa",
+    "country": "PL",
+    "region": "Mazowieckie",
+    "station_type": "traffic",
+    "elevation_m": 113,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        21.0047,
+        52.2193
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-26"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-25"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-23"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-21"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-20"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-18"
+      }
+    ]
+  },
+  {
+    "_id": "PL-KRK-01",
+    "station_code": "PL-KRK-01",
+    "name": "Kraków – Aleja Krasińskiego",
+    "city": "Kraków",
+    "country": "PL",
+    "region": "Małopolskie",
+    "station_type": "traffic",
+    "elevation_m": 207,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        19.9262,
+        50.0577
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-13"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-11"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-09"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-08"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-06"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-05"
+      }
+    ]
+  },
+  {
+    "_id": "PL-KTW-01",
+    "station_code": "PL-KTW-01",
+    "name": "Katowice – Kossutha",
+    "city": "Katowice",
+    "country": "PL",
+    "region": "Śląskie",
+    "station_type": "urban",
+    "elevation_m": 290,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        18.975,
+        50.2646
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-30"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-28"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-26"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-25"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-23"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-22"
+      }
+    ]
+  },
+  {
+    "_id": "PL-WRO-01",
+    "station_code": "PL-WRO-01",
+    "name": "Wrocław – Korzeniowskiego",
+    "city": "Wrocław",
+    "country": "PL",
+    "region": "Dolnośląskie",
+    "station_type": "urban",
+    "elevation_m": 118,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        17.0293,
+        51.1294
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-16"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-14"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-13"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-11"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-10"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-09"
+      }
+    ]
+  },
+  {
+    "_id": "PL-POZ-01",
+    "station_code": "PL-POZ-01",
+    "name": "Poznań – Polanka",
+    "city": "Poznań",
+    "country": "PL",
+    "region": "Wielkopolskie",
+    "station_type": "urban",
+    "elevation_m": 74,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        16.96,
+        52.3988
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-02"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-01"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-30"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-28"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-27"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-26"
+      }
+    ]
+  },
+  {
+    "_id": "PL-GDA-01",
+    "station_code": "PL-GDA-01",
+    "name": "Gdańsk – Wrzeszcz",
+    "city": "Gdańsk",
+    "country": "PL",
+    "region": "Pomorskie",
+    "station_type": "urban",
+    "elevation_m": 14,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        18.6203,
+        54.3803
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-19"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-18"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-16"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-15"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-14"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-12"
+      }
+    ]
+  },
+  {
+    "_id": "PL-LOD-01",
+    "station_code": "PL-LOD-01",
+    "name": "Łódź – Gdańska",
+    "city": "Łódź",
+    "country": "PL",
+    "region": "Łódzkie",
+    "station_type": "urban",
+    "elevation_m": 215,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        19.4509,
+        51.7754
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-06"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-04"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-03"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-02"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-31"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-29"
+      }
+    ]
+  },
+  {
+    "_id": "PL-SZC-01",
+    "station_code": "PL-SZC-01",
+    "name": "Szczecin – Piłsudskiego",
+    "city": "Szczecin",
+    "country": "PL",
+    "region": "Zachodniopomorskie",
+    "station_type": "traffic",
+    "elevation_m": 25,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        14.5539,
+        53.4322
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-23"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-21"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-20"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-19"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-17"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-15"
+      }
+    ]
+  },
+  {
+    "_id": "PL-ZAK-01",
+    "station_code": "PL-ZAK-01",
+    "name": "Zakopane – Sienkiewicza",
+    "city": "Zakopane",
+    "country": "PL",
+    "region": "Małopolskie",
+    "station_type": "suburban",
+    "elevation_m": 847,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        19.9601,
+        49.2936
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-09"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-08"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-07"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-05"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-03"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-02"
+      }
+    ]
+  },
+  {
+    "_id": "DE-BER-01",
+    "station_code": "DE-BER-01",
+    "name": "Berlin – Neukölln",
+    "city": "Berlin",
+    "country": "DE",
+    "region": "Berlin",
+    "station_type": "urban",
+    "elevation_m": 35,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        13.4308,
+        52.4895
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-26"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-25"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-24"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-22"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-20"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-19"
+      }
+    ]
+  },
+  {
+    "_id": "DE-MUC-01",
+    "station_code": "DE-MUC-01",
+    "name": "München – Landshuter Allee",
+    "city": "München",
+    "country": "DE",
+    "region": "Bayern",
+    "station_type": "traffic",
+    "elevation_m": 520,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        11.5364,
+        48.1497
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-13"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-12"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-10"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-08"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-07"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-05"
+      }
+    ]
+  },
+  {
+    "_id": "DE-DRS-01",
+    "station_code": "DE-DRS-01",
+    "name": "Dresden – Winckelmannstraße",
+    "city": "Dresden",
+    "country": "DE",
+    "region": "Sachsen",
+    "station_type": "urban",
+    "elevation_m": 118,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        13.7306,
+        51.0363
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-30"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-29"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-27"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-25"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-24"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-22"
+      }
+    ]
+  },
+  {
+    "_id": "DE-LEJ-01",
+    "station_code": "DE-LEJ-01",
+    "name": "Leipzig – Mitte",
+    "city": "Leipzig",
+    "country": "DE",
+    "region": "Sachsen",
+    "station_type": "traffic",
+    "elevation_m": 115,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.3775,
+        51.3442
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-17"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-15"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-13"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-12"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-10"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-09"
+      }
+    ]
+  },
+  {
+    "_id": "DE-NUE-01",
+    "station_code": "DE-NUE-01",
+    "name": "Nürnberg – Bahnhof",
+    "city": "Nürnberg",
+    "country": "DE",
+    "region": "Bayern",
+    "station_type": "urban",
+    "elevation_m": 310,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        11.0825,
+        49.4458
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-03"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-01"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-30"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-29"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-27"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-26"
+      }
+    ]
+  },
+  {
+    "_id": "DE-FRA-01",
+    "station_code": "DE-FRA-01",
+    "name": "Frankfurt am Main – Ost",
+    "city": "Frankfurt am Main",
+    "country": "DE",
+    "region": "Hessen",
+    "station_type": "urban",
+    "elevation_m": 102,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.7463,
+        50.1253
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-20"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-18"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-17"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-15"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-14"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-13"
+      }
+    ]
+  },
+  {
+    "_id": "DE-BJR-01",
+    "station_code": "DE-BJR-01",
+    "name": "Brotjacklriegel – UBA",
+    "city": "Schöfweg",
+    "country": "DE",
+    "region": "Bayern",
+    "station_type": "background",
+    "elevation_m": 1016,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        13.2219,
+        48.8172
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-06"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-05"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-03"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-02"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-01"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-30"
+      }
+    ]
+  },
+  {
+    "_id": "AT-VIE-01",
+    "station_code": "AT-VIE-01",
+    "name": "Wien – Stephansplatz",
+    "city": "Wien",
+    "country": "AT",
+    "region": "Wien",
+    "station_type": "urban",
+    "elevation_m": 172,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        16.3731,
+        48.2085
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-23"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-22"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-20"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-19"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-18"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-16"
+      }
+    ]
+  },
+  {
+    "_id": "AT-ILL-01",
+    "station_code": "AT-ILL-01",
+    "name": "Illmitz – Neusiedler See",
+    "city": "Illmitz",
+    "country": "AT",
+    "region": "Burgenland",
+    "station_type": "background",
+    "elevation_m": 117,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        16.7664,
+        47.77
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-10"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-08"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-07"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-06"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-04"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-02"
+      }
+    ]
+  },
+  {
+    "_id": "AT-GRZ-01",
+    "station_code": "AT-GRZ-01",
+    "name": "Graz – Don Bosco",
+    "city": "Graz",
+    "country": "AT",
+    "region": "Steiermark",
+    "station_type": "traffic",
+    "elevation_m": 353,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        15.4167,
+        47.0569
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-27"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-25"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-24"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-23"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-21"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-19"
+      }
+    ]
+  },
+  {
+    "_id": "AT-LNZ-01",
+    "station_code": "AT-LNZ-01",
+    "name": "Linz – Neue Welt",
+    "city": "Linz",
+    "country": "AT",
+    "region": "Oberösterreich",
+    "station_type": "urban",
+    "elevation_m": 265,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        14.3114,
+        48.2731
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-13"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-12"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-11"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-09"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-07"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-06"
+      }
+    ]
+  },
+  {
+    "_id": "AT-SZG-01",
+    "station_code": "AT-SZG-01",
+    "name": "Salzburg – Rudolfsplatz",
+    "city": "Salzburg",
+    "country": "AT",
+    "region": "Salzburg",
+    "station_type": "traffic",
+    "elevation_m": 424,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        13.0542,
+        47.7989
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-30"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-29"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-28"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-26"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-24"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-23"
+      }
+    ]
+  },
+  {
+    "_id": "AT-SBK-01",
+    "station_code": "AT-SBK-01",
+    "name": "Sonnblick – Observatorium",
+    "city": "Rauris",
+    "country": "AT",
+    "region": "Salzburg",
+    "station_type": "background",
+    "elevation_m": 3106,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.9574,
+        47.054
+      ]
+    },
+    "sensors": [
+      {
+        "pollutant": "pm2_5",
+        "unit": "µg/m³",
+        "calibration_date": "2026-06-17"
+      },
+      {
+        "pollutant": "pm10",
+        "unit": "µg/m³",
+        "calibration_date": "2026-07-16"
+      },
+      {
+        "pollutant": "nitrogen_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-08-14"
+      },
+      {
+        "pollutant": "ozone",
+        "unit": "µg/m³",
+        "calibration_date": "2026-09-12"
+      },
+      {
+        "pollutant": "sulphur_dioxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-10-11"
+      },
+      {
+        "pollutant": "carbon_monoxide",
+        "unit": "µg/m³",
+        "calibration_date": "2026-11-09"
+      }
+    ]
+  }
+]

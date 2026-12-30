@@ -1,0 +1,6 @@
+# Celé řešení 2. části se spouští příkazem: docker compose up -d
+# Konfigurovatelné hodnoty (verze obrazů, hesla, porty, cesty) načítejte ze souboru .env.
+# Bez atributu version, verze obrazů explicitně (tag latest je zakázán),
+# healthcheck u Elasticsearch a Kibany, jednorázové služby pro nastavení zabezpečení a import dashboardu.
+
+services: {}

@@ -1,0 +1,16 @@
+Každý dotaz obsahuje: číslo a zadání v přirozeném jazyce, přesný příkaz (spustitelný bez úprav),
+výstup z konzole, vysvětlení použitých příkazů a interpretaci výsledku.
+Alespoň 3 dotazy pracují s clusterem (distribuce dat, výpadek uzlu, konzistence/replikace).
+
+==================================================================
+Dotaz 1
+==================================================================
+Zadání:
+
+Příkaz:
+
+Výstup:
+
+Vysvětlení:
+
+Interpretace:

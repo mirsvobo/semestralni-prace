@@ -1,0 +1,18 @@
+# Dotazy ve formátu konzole Dev Tools (Query DSL a ES|QL).
+# Každý dotaz obsahuje: číslo a zadání v přirozeném jazyce, přesný dotaz,
+# výstup z konzole, vysvětlení a interpretaci výsledku.
+
+# ==================================================================
+# Dotaz 1
+# ==================================================================
+# Zadání:
+#
+# Vysvětlení:
+#
+# Interpretace:
+
+GET /<index>/_search
+{
+}
+
+# Výstup:
